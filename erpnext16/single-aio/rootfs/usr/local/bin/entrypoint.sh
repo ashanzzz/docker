@@ -131,6 +131,9 @@ raise SystemExit(1)
 PY
 }
 
+# frappe/base images do not always ship a 'frappe' group; resolve numeric ids once.
+FRAPPE_OWNER="$(id -u frappe):$(id -g frappe)"
+
 bootstrap_sites() {
   mkdir -p "$SITES"
 
@@ -142,7 +145,7 @@ bootstrap_sites() {
     cp -a "$SKEL/assets" "$SITES/assets"
   fi
 
-  chown -R frappe:frappe "$SITES" || true
+  chown -R "$FRAPPE_OWNER" "$SITES" || true
 }
 
 normalize_apps_txt() {
@@ -150,7 +153,7 @@ normalize_apps_txt() {
   # It also repairs the historical malformed value:
   # erpnextashan_cn_procurement
   printf 'frappe\nerpnext\nashan_cn_procurement\n' > "$SITES/apps.txt"
-  chown frappe:frappe "$SITES/apps.txt"
+  chown "$FRAPPE_OWNER" "$SITES/apps.txt"
 }
 
 write_runtime_config() {
@@ -185,7 +188,7 @@ data.update(
 path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
 PY
 
-  chown frappe:frappe "$SITES/common_site_config.json"
+  chown "$FRAPPE_OWNER" "$SITES/common_site_config.json"
 }
 
 refresh_image_assets() {
@@ -206,7 +209,7 @@ refresh_image_assets() {
     fi
 
     cp -a "$image_id" "$live_id"
-    chown -R frappe:frappe "$SITES/assets" "$live_id" || true
+    chown -R "$FRAPPE_OWNER" "$SITES/assets" "$live_id" || true
   fi
 }
 
@@ -223,7 +226,7 @@ ensure_ashan_asset_link() {
   fi
 
   ln -s "$source" "$target"
-  chown -h frappe:frappe "$target" || true
+  chown -h "$FRAPPE_OWNER" "$target" || true
 }
 
 site_exists() {
