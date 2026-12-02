@@ -3,7 +3,7 @@
 ## Build plane
 
 1. GitHub Action resolves official ERPNext v16.
-2. GitHub Action fetches `ashanzzz/erpnext-private-customizations@main`.
+2. GitHub Action fetches `ashanzzz/erpnext16-ashan@main`.
 3. Ashan source commit is recorded.
 4. `frappe/build:version-16` runs `bench init` for Frappe + ERPNext.
 5. Ashan is copied into `apps/` and installed into the Bench Python env.

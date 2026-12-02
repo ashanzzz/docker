@@ -4,7 +4,7 @@ set -Eeuo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ERP16_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-: "${ASHAN_REPO_URL:=https://github.com/ashanzzz/erpnext-private-customizations.git}"
+: "${ASHAN_REPO_URL:=https://github.com/ashanzzz/erpnext16-ashan.git}"
 : "${ASHAN_REPO_REF:=main}"
 : "${ASHAN_REPO_TOKEN:=}"
 
@@ -17,15 +17,23 @@ trap 'rm -rf "$TMP"' EXIT
 echo "[ashan-sync] repo: $ASHAN_REPO_URL"
 echo "[ashan-sync] ref : $ASHAN_REPO_REF"
 
+cloned=0
 if [[ -n "$ASHAN_REPO_TOKEN" && "$ASHAN_REPO_URL" == https://github.com/* ]]; then
   AUTH="$(
     printf 'x-access-token:%s' "$ASHAN_REPO_TOKEN" |
     (base64 -w 0 2>/dev/null || base64 | tr -d '\n')
   )"
 
-  git -c "http.extraheader=AUTHORIZATION: basic ${AUTH}" \
-    clone --depth 1 --branch "$ASHAN_REPO_REF" "$ASHAN_REPO_URL" "$TMP/repo"
-else
+  if git -c "http.extraheader=AUTHORIZATION: basic $AUTH" \
+    clone --depth 1 --branch "$ASHAN_REPO_REF" "$ASHAN_REPO_URL" "$TMP/repo"; then
+    cloned=1
+  else
+    echo "[ashan-sync] WARN: token clone failed, falling back to anonymous clone..." >&2
+    rm -rf "$TMP/repo"
+  fi
+fi
+
+if [[ "$cloned" -eq 0 ]]; then
   git clone --depth 1 --branch "$ASHAN_REPO_REF" "$ASHAN_REPO_URL" "$TMP/repo"
 fi
 

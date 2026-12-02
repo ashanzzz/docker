@@ -69,9 +69,9 @@ erpnext16/
 ## 三、 自定义业务应用 (`ashan_cn_procurement`) 集成机制
 
 - **源码权威来源 (Source of Truth)**：
-  `https://github.com/ashanzzz/erpnext-private-customizations`
+  `https://github.com/ashanzzz/erpnext16-ashan`
 - **构建注入机制**：
-  在 GitHub Actions 构建或本地执行 `./scripts/build-local.sh` 时，脚本会自动拉取 `ashanzzz/erpnext-private-customizations` 仓库 `main` 分支的最新代码至 `custom-apps/ashan_cn_procurement`，并通过 `--build-arg` 与多阶段编译将其固化打包至镜像内的 Python 环境与 `sites/apps.txt` 中。
+  在 GitHub Actions 构建或本地执行 `./scripts/build-local.sh` 时，脚本会自动拉取 `ashanzzz/erpnext16-ashan` 仓库 `main` 分支的最新代码至 `custom-apps/ashan_cn_procurement`，并通过 `--build-arg` 与多阶段编译将其固化打包至镜像内的 Python 环境与 `sites/apps.txt` 中。
 
 ---
 

@@ -11,7 +11,7 @@ custom-apps/ashan_cn_procurement
 from:
 
 ```text
-https://github.com/ashanzzz/erpnext-private-customizations
+https://github.com/ashanzzz/erpnext16-ashan
 ```
 
 The directory is build input only. The Ashan repository remains the source of
