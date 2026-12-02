@@ -96,7 +96,7 @@ RUN /bin/sh -ec 'set -eu; \
 # Preserve image-generated assets and metadata outside the sites volume.
 RUN mkdir -p /opt/sites-skel && \
     cp -a /home/frappe/frappe-bench/sites/. /opt/sites-skel/ && \
-    chown -R frappe:frappe /opt/sites-skel
+    chown -R "$(id -u frappe):$(id -g frappe)" /opt/sites-skel
 
 COPY single-aio/rootfs/ /
 
