@@ -29,7 +29,7 @@ RUN test -n "${APPS_JSON_BASE64}" && \
     printf '%s' "${APPS_JSON_BASE64}" | base64 -d > /opt/frappe/apps.json
 
 COPY custom-apps/ashan_cn_procurement /opt/ashan_cn_procurement
-RUN chown -R frappe:frappe /opt/ashan_cn_procurement
+RUN chown -R "$(id -u frappe):$(id -g frappe)" /opt/ashan_cn_procurement
 
 USER frappe
 
@@ -75,7 +75,7 @@ RUN apt-get update && \
       ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder --chown=frappe:frappe \
+COPY --from=builder --chown=frappe \
   /home/frappe/frappe-bench \
   /home/frappe/frappe-bench
 
