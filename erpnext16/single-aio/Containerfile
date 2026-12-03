@@ -79,6 +79,12 @@ COPY --from=builder --chown=frappe \
   /home/frappe/frappe-bench \
   /home/frappe/frappe-bench
 
+# The frappe/base image ships /home/frappe as 0770 (frappe:root). nginx workers run
+# as a non-root user and cannot traverse that directory, so every /assets/* request
+# returns 404 and the container healthcheck fails. Keep the home directory
+# world-traversable (contents stay owner-only where it matters).
+RUN chmod 755 /home/frappe
+
 # Deterministic image identity used to refresh generated assets on a persistent
 # sites volume after an image upgrade.
 RUN /bin/sh -ec 'set -eu; \
